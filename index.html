@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Model Viewer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <header class="bar">
+    <label class="btn" for="file">Open 3D file</label>
+    <input id="file" type="file" accept=".stl,.fbx,.3ds,.ply,.obj,.gltf,.glb" hidden>
+
+    <span id="status">Drop a file anywhere, or use Open.</span>
+  </header>
+
+  <main id="viewer"></main>
+
+  <aside class="panel" aria-label="Viewer controls">
+    <section>
+      <h3>Mouse moves</h3>
+      <div class="seg">
+        <button id="mode-camera" aria-pressed="true">Camera</button>
+        <button id="mode-object" aria-pressed="false">Object</button>
+      </div>
+    </section>
+    <section>
+      <h3>Display</h3>
+      <label class="row"><input type="checkbox" id="grid" checked> Floor grid lines</label>
+      <label class="row"><input type="checkbox" id="edges"> Edge outlines</label>
+      <label class="row"><input type="checkbox" id="wire"> Wireframe</label>
+      <label class="row"><input type="checkbox" id="spin"> Auto-rotate</label>
+    </section>
+    <section>
+      <h3>Object colour</h3>
+      <div class="inline">
+        <input type="color" id="color" value="#4cc2ff" aria-label="Object colour">
+        <button id="color-reset" class="btn ghost">Original</button>
+      </div>
+    </section>
+    <section>
+      <h3>Opacity</h3>
+      <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="1" aria-label="Opacity">
+    </section>
+    <section>
+      <h3>Background</h3>
+      <input type="color" id="bg" value="#14181f" aria-label="Background colour">
+    </section>
+    <section>
+      <button id="reset" class="btn ghost">Reset view and object</button>
+      <div style="height:8px"></div>
+      <button id="shot" class="btn">Save screenshot</button>
+    </section>
+  </aside>
+
+  <aside class="help" id="help"></aside>
+  <div id="drop">Drop to open</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
